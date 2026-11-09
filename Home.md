@@ -1,152 +1,158 @@
+Created: 2026-11-09
+Updated: 2026-11-09
+
 # FileApex Wiki
 
 ## Purpose & Architecture
 
-FileApex is a secure, cross-platform utility for direct, high-speed file synchronization and device orchestration across Android, macOS, and Windows. It uses direct peer-to-peer (P2P) local network connections for near-instant transfers — think of it as Pushbullet, LocalSend, and Blip merged into one reliable tool.
+FileApex is a local-first file manager and sharing hub for Android, macOS, Windows, and Linux. Pair your phone, Mac and PC once, then browse their files, send files, share the clipboard, post to a shared Bulletin Board and see your phone's notifications from any of them. Files go straight between your own devices over your network. Anything that touches the internet is opt-in.
+
+Think of it as Pushbullet, LocalSend, and Blip merged into one reliable tool.
+
+Pages in this wiki: [Features](Features), [FAQ](FAQ), [CLI Usage](CLI-Usage), [Docker setup](Docker-setup). The full privacy policy is [PRIVACY.md](https://github.com/byhowiecreations/FileApex/blob/main/PRIVACY.md).
+
+---
+
+## Download
+
+| Platform | Get it |
+|---|---|
+| Android | `.apk` from the [latest release](https://github.com/byhowiecreations/FileApex/releases/latest) or [Google Play](https://play.google.com/store/apps/details?id=com.fileapex) |
+| macOS (Apple Silicon / Intel) | Installer from the latest release |
+| Windows | Installer from the latest release |
+| Linux | `.deb`, `.rpm`, or AppImage from the latest release |
+| Firefox extension | Installer from the latest release |
+| Docker | The FileApex daemon, see [Docker setup](Docker-setup) |
+
+Builds from GitHub can check for updates and install them from inside the app (opt-in). Play builds update through Google Play. Linux `.deb` and `.rpm` builds do not update themselves.
 
 ---
 
 ## Pairing & Setup
 
-Devices pair over the local network without needing to type an IP address:
+Devices pair over the local network without typing an IP address. On one device choose **Add New Device** and generate a QR code, then on the other use **Join**:
 
-- **QR Code:** Generate a QR code on one device and scan it from another to pair instantly.
-- **6-Digit Code:** Manually enter a short code shown on the target device.
-- **Nearby Broadcast:** Auto-fill the code by picking up a nearby broadcast, if both devices are on the same network.
+- **QR code:** scan it with FileApex (on Android also with the system Camera app, then tap **Open FileApex**).
+- **6-digit code:** type or paste the code shown on the other device.
+- **Nearby broadcast:** let the app detect the code automatically when both devices are on the same network.
 
-Once paired, devices appear as Device Cards or Device Bubbles (depending on theme) on the Devices screen.
+If the device you are pairing with has **PIN required** switched on, you enter its PIN to pair and later to browse its files. Sending files to a PIN-protected device does not need the PIN.
+
+Once paired, rename and remove changes spread to the rest of your devices, so you do not re-pair every machine. Pairing is mutual and uses signed membership records, so a removed device cannot rejoin without being paired again in person.
 
 ---
 
 ## Core Interface & Navigation
 
-- **Layout & Themes:** Grid and list layout toggles, plus three built-in visual themes — **Clean** (default, solid dark surfaces), **Flux Glass** (frosted glass cards with a teal-charcoal gradient), and **Kinetic Sphere** (spatial, node-based orbital device layout). You can re-order the devices how ever you want them to appear.
-- **Multi-Language Support:** Fully localized for English, Spanish (LatAm), and Simplified Chinese.
-- **Folding Phone & Desktop Optimized:** Inner and outer displays are used independently on foldables and tablets. Navigation adapts by form factor — bottom nav on mobile, left-side rail on foldables, tablets, and expanded desktop windows.
-- **Device Cards:** Shows connected peers with live status (`Ready` or `Tap to wake`), FileApex version that device has, and last-seen timestamp (if not `Ready`). Clicking on any Device Card immediately accesses a file manager to browse that device. In `Clean` and `Flux Glass` themes each Device Card has a 3-dot menu for **Rename**, **Device Details**, **Share Clipboard**, and **Remove**. 
-- **Device Bubbles:** In `Kinetic Sphere` theme clicking on any Device Bubble shows the same menu options, plus **Browse** for remote file navigation.
+- **Layouts and themes:** six themes, changed any time in Settings:
+  - **Simple** (default): built for one phone and one computer, with a left navigation rail and a device overview home.
+  - **Clean:** solid container cards and full-width navigation.
+  - **Flux Glass:** frosted glass cards on a teal-charcoal gradient with floating pill navigation.
+  - **Kinetic Sphere:** a spatial, node-based orbital layout with a central hub.
+  - **Freestyle:** a modular, draggable canvas of floating cards and tile rings.
+  - **Carousel:** an endless row of device cards with a magnifying dock. Mac only, needs three or more paired devices.
+- **Languages:** English, Spanish (Latin America) and Simplified Chinese.
+- **Foldables, tablets and desktop:** inner and outer displays are used independently. Navigation is a bottom bar on phones and a left rail on foldables, tablets and expanded desktop windows. Desktop can be Compact or Expanded, and Windows can use Standard or Windows 11 Modern chrome.
+- **Device cards:** each paired device shows its live status (`Ready` or `Tap to wake`), its FileApex version, and a last-seen time when it is not ready. Tapping a ready device opens its file explorer. The 3-dot menu offers **Rename**, **Device Details**, **Send Clipboard** and **Remove**. You can re-order devices however you like.
+- **Kinetic Sphere:** tapping a device bubble shows the same menu plus **Browse**.
 
 ### Device Details
 
-Selecting a device shows detailed hardware and system telemetry, with row order and visibility configurable per field:
+Selecting **Device Details** shows live hardware and system information from that device. Which rows appear, and their order, are configurable.
 
-| Category | Fields Shown |
+| Category | Fields |
 |---|---|
-| Identity | Platform, Make, Model, Collected (timestamp) |
-| System | Kernel, OS Build |
-| Processor | Processor name, CPU architecture, CPU hardware, CPU cores, CPU frequency |
-| Display | Resolution, Refresh rate, Brightness |
-| Battery | Level, Charging state, Battery temperature |
-| Storage & Memory | Storage, Memory |
-| Network (Wi-Fi) | Network type, SSID, Signal, Link speed, Frequency band, Channel |
-| Network (Cellular) | Network generation, Carrier, Signal strength, Frequency, Cell band |
-| Thermal | Thermal state, Thermal temp |
-| Uptime | Uptime, Last boot |
+| Identity | Platform, make, model, collected time |
+| System | Kernel, OS build |
+| Processor | Name, architecture, hardware, cores, frequency |
+| Display | Resolution, refresh rate, brightness |
+| Battery | Level, charging state, temperature |
+| Storage & Memory | Storage, memory |
+| Network (Wi-Fi) | Type, SSID, signal, link speed, band, channel |
+| Network (cellular) | Generation, carrier, signal, frequency, cell band |
+| Thermal | State, temperature |
+| Uptime | Uptime, last boot |
 
-Wi-Fi fields are hidden when the peer is on cellular or ethernet, and vice versa for cellular fields — so you only see what's relevant to how that device is currently connected.
+Wi-Fi rows are hidden when the device is on cellular or Ethernet, and cellular rows are hidden otherwise.
 
-### Local Files & Broadcasting
+### Local Files, sending and the Drop Box
 
-- **Local Files view:** Browse and copy files on paired devices directly, without leaving the app.
-- **Multi-Target Broadcasting:** Send a file to several online devices at once, not just one at a time.
-- **Smart Receive Folder:** Incoming files land automatically in `Download/FileApex` (Android) or `~/Downloads/FileApex` (macOS/Windows).
-- **Platform Share Integration:** Send files or notes straight from your OS's native share tools — macOS has separate Share and Bulletin Board extensions, Windows offers right-click Share/Send To, and Android exposes FileApex devices and Bulletin Board as a Direct Share targets.
-
-### Clipboard & Sharing
-
-- Instant multi-device clipboard sync — configurable for automatic or manual push.
-- Shares both text and URLs; shared URLs open automatically in the receiving device's default browser.
-- **Android Quick Settings tile** for one-tap manual clipboard broadcasting, without opening the app. Clipboard is sent to the device(s) you configure in settings.
-- **Accessibility toggle (Settings):** lets FileApex capture the clipboard system-wide, not just while FileApex is the foreground app and send content automatically.
+- **Local Files** browses and copies files on this device.
+- **Multi-target sending** pushes files and folders to several online devices at once. Folders keep their structure.
+- **Receive folder:** `Download/FileApex` on Android, `~/Downloads/FileApex` on macOS, Windows and Linux. Existing names are never overwritten.
+- **System sharing:** macOS Finder and Share extension, Windows Share and Send To, Android Direct Share targets for paired devices, and desktop drag and drop. The menu-bar or system-tray **Drop Box** sends files without opening the main window.
+- If a device is not reachable, the send waits in a queue and goes when it is back.
 
 ### Bulletin Board
 
-Broadcast a note, image, or file to all paired devices at once — handy for reminders or shared notes. Delete individually per device, or everywhere at once, with a single tap (deleting also clears the notification from Android's notification shade, if still present).
+Send a note, image or file to all paired devices at once. Delete a message on one device or on all of them; the notification is removed from the notification shade too. With a Google account linked it can also reach Android devices on cellular. An Android device that hits low battery posts a notice to the board and removes it once it is charging.
 
-**Low Battery Alert:** If a paired Android device's battery gets low, FileApex posts a notice to the Bulletin Board so your other devices know. The notice clears automatically once that device is plugged in and charging.
+### Clipboard
 
-With Google Account enabled, Bulletin Board posts also reach paired Android devices over cellular.
+Clipboard sharing is opt-in on each device. Send text or a link to any paired device in any direction; links open in the default browser. Android has a Quick Settings tile for one-tap sending. Clipboard content is end-to-end encrypted.
 
-### Google Drive Relay
+### Phone notifications on your computer (opt-in)
 
-FileApex is local-first and privacy-focused by default. For times you need to send a file to a device that isn't on the same network, **Google Drive Relay** is an optional fallback: it sends a lightweight payload telling the target device to pull the file from your personal Google Drive over cellular.
+Choose which apps on your phone share their notifications. Messages, email and everything else appear in separate lists on the computer, where you can reply to messages or dismiss them on the phone. Nothing is stored, and verification codes stay on the phone by default.
+
+---
+
+## Networking
+
+| | |
+|---|---|
+| **Same network** | Discovery and transfer over Wi-Fi or Ethernet after pairing, with mutual TLS and pinned certificates. |
+| **Tailscale** | Reach paired devices across networks through your tailnet, using Tailscale's embedded `tsnet`. |
+| **Iroh** | Reach paired devices over the internet by device key, with no IP address needed (public or self-hosted relay). |
+| **Docker** | Run the FileApex daemon as an always-on node, see [Docker setup](Docker-setup). |
+| **Google account (opt-in)** | Cloud presence and wake signals, plus an optional Google Drive relay for Bulletin Board files. |
+
+### Friends and Groups
+
+Invite contacts for file-only sending over Iroh without pairing them into your personal device cluster.
+
+### Share as a link (opt-in)
+
+Turn one file into a link that works once, so someone without FileApex can download it in any browser. The file is not uploaded: it goes from your device through a relay that stores nothing, end-to-end encrypted, while FileApex stays open. FileApex asks for your OK before the first link. You choose how long the link lives, from 15 minutes to 24 hours.
+
+### Google Drive relay (opt-in)
+
+For sending to a device that is not on the same network, the optional Google Drive relay stores the file in a `FileApex Relay` folder in your own Google Drive and the other device downloads it from there. FileApex can see only that folder.
 
 ---
 
 ## Settings
 
-FileApex ships with sensible fresh-install defaults — most privacy- and network-sensitive features are **off** until you turn them on, while a few core reliability features are **on** by default.
+Most privacy- and network-sensitive features are **off** until you turn them on. Opt-in features include: Check for Updates, Clipboard Sharing, File Transfer notifications, PIN Required, Google Account, Google Drive Relay, remote file deletion, Device Details over cellular, phone notification sharing, Share as a link, Friends, Tailscale and Iroh.
 
-**Off by default:**
-- Check for Updates
-- Clipboard Sharing (plus its Accessibility and Via Cellular sub-toggles on Android, and Automatically Send on desktop)
-- File Transfer Notifications (and Live Activity, on Android)
-- PIN Required
-- Google Account
-- Google Drive Relay (and its Cellular and Drive Relay Notifications sub-toggles)
-- Allow Remote File Deletion
-- Allow Over Cellular (Device Details)
-- Expanded Layout on desktop (Compact is the default)
-- Windows 11 Modern style on Windows (Standard is the default)
-
-**On by default:**
-- Background Persistence (service watchdog)
-- Auto Launch on Reboot (starts the share server after reboot)
-- Bulletin Board Notifications
-- Purge File(s) After 72 Hours (only relevant once Drive Relay is enabled)
-- All Device Details field visibility switches (fine tune those you care about)
+A few reliability features are on by default, such as Background Persistence on Android, Bulletin Board notifications, and the signed Critical Notifications check (which can be switched off).
 
 ---
 
 ## Privacy & Permissions
 
-FileApex is local-first: file data stays on your network and is never uploaded to the cloud unless you explicitly enable Google Drive Relay. Depending on platform and enabled features, the app may request:
+FileApex has no ads, trackers or analytics. File data stays on your network unless you enable an internet feature. Depending on platform and features, the app may ask for:
 
-- **File system access** — core to browsing, listing, and sharing files with paired devices
-- **Local network (LAN)** — to discover paired devices and transfer files over Wi-Fi or Ethernet
-- **Background operation (Android)** — keeps the share server available; includes the foreground service, boot restart (if enabled), and recommended battery settings
-- **Notifications (Android)** — share-server status, plus optional alerts for received files
-- **Nearby Wi-Fi devices (Android)** — reads Wi-Fi name and connection details for Device Details; not used for location
-- **Camera (Android)** — live QR preview when pairing a new device
+- **File system access:** to browse, send and receive files.
+- **Local network:** to find paired devices and transfer over Wi-Fi or Ethernet.
+- **Background operation (Android):** keeps the share server reachable, with a foreground service, optional restart after reboot, and battery guidance.
+- **Notifications (Android):** share-server status and optional alerts.
+- **Nearby Wi-Fi devices and phone state (Android, optional):** network name and carrier type in Device Details.
+- **Camera (Android, optional):** scan a pairing QR code.
+- **Notification access (Android, optional):** only for apps you choose to share.
 
-**Only requested if the related feature is enabled:**
-- **Google Account linking** — used only to register your device for cloud-assisted pairing; no file contents are ever sent, only device IDs and connection metadata
-- **Check for Updates** — checks GitHub Releases for newer builds; nothing else is contacted
-- **Install updates (Android)** — installs a downloaded APK from within the app
-- **Exact alarms (Android)** — supports the service watchdog when Background Persistence is enabled
-- **Phone state (Android)** — reads cellular network type, signal, and band for Device Details, only when on mobile data
+Only requested when you turn the feature on: Google account linking, update checks (GitHub Releases), installing updates (non-Play builds), the Accessibility Service and Shizuku for background clipboard (non-Play builds only), and exact alarms for the watchdog.
 
-FileApex does not request location access.
+FileApex does not request location access. Read the full policy in [PRIVACY.md](https://github.com/byhowiecreations/FileApex/blob/main/PRIVACY.md).
+
+---
+
+## Acknowledgements
+
+FileApex builds on [Tailscale](https://tailscale.com)'s `tsnet` (BSD-3-Clause) and [Iroh](https://www.iroh.computer) by n0 computer (MIT and Apache-2.0). Their licence notices are in [THIRD_PARTY_LICENSES.md](https://github.com/byhowiecreations/FileApex/blob/main/THIRD_PARTY_LICENSES.md). FileApex is not affiliated with or endorsed by them.
 
 ---
 
 ## License
 
-This project is licensed under the MIT License
-
-<details>
-<summary>Full license text</summary>
-
-MIT License
-
-Copyright (c) 2026 ByHowieCreations
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-
-</details>
+This project is licensed under the MIT License. Copyright (c) 2026 ByHowieCreations. See the [LICENSE](https://github.com/byhowiecreations/FileApex/blob/main/LICENSE) file for the full text.

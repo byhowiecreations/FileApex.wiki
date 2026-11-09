@@ -1,6 +1,3 @@
-Created: 2026-11-09
-Updated: 2026-11-09
-
 # FileApex Wiki
 
 ## Purpose & Architecture

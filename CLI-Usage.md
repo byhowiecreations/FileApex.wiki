@@ -1,10 +1,12 @@
 # FileApex CLI Reference
 
-Welcome to the command-line interface (CLI) reference for FileApex. The CLI allows you to interact with your local-first P2P cluster directly from your terminal, manage file transfers, monitor device states, and stream updates without opening the graphical app window.
+The command-line interface lets you work with your paired devices from a terminal on macOS, Windows or Linux: send files and messages, move the clipboard, check device status and manage the transfer queue, without opening the app window. The FileApex app must be installed and paired with your devices.
 
 ## Usage
 
+```
 fileapex <command> [options] [arguments]
+```
 
 ## Available Commands
 
@@ -16,38 +18,40 @@ Display an overview of all available commands and options.
 ### Interactive Dashboard
 
 * **`dash`**, **`dashboard`**
-Launch an interactive Terminal User Interface (TUI) dashboard to monitor your cluster, manage peers, track streaming transfers, browse remote files, and control the transfer queue.
+Launch an interactive terminal dashboard to monitor your devices, manage peers, track transfers, browse remote files and control the transfer queue.
 
 ### Device Management & Aliases
 
 * **`devices`**
-Output a formatted table of authenticated paired devices, including generated slugs/aliases, online status, and battery percentage.
+Output a table of paired devices, including generated aliases, online status and battery percentage.
 * **`alias [full_name] [short_slug]`**
-Map a user-defined short slug to a paired device for easier referencing in future commands.
+Map a short slug of your choice to a paired device for easier use in later commands.
 
 ### Sending Files, Messages & Utilities
 
 * **`send <file path> [alias]`** or **`send [alias] <file path>`**
-Send a file to a destination device. If you use `bb` for the alias, the file is sent to the Bulletin Board across all devices. Arguments can be passed in any order.
+Send a file to a device. Use `bb` as the alias to send it to the Bulletin Board on all devices. The arguments can be in either order.
 * **`send "message in quotes" [alias]`** or **`send [alias] "message in quotes"`**
-Send a text message to a destination device or broadcast it to the Bulletin Board (`bb`).
+Send a text message to a device, or to the Bulletin Board with `bb`.
 * **`send clip [alias]`** or **`send [alias] clip`**
-Send your current local clipboard content directly to the destination device.
+Send your current clipboard to the device.
 * **`send beep [alias]`** or **`send [alias] beep`**
-Trigger an audible 'beep' on the destination device to help locate it.
+Make the device play a beep so you can find it.
 
 ### Clipboard Operations
 
 * **`clip [device/alias]`**
-Open an interactive prompt to send or retrieve clipboards with a target device.
+Open an interactive prompt to send or retrieve the clipboard with a device.
 * **`clip send [device/alias]`**, **`clip push [device/alias]`**
-Send your current local clipboard content to the destination device.
+Send your current clipboard to the device.
 * **`clip pull [device/alias]`**, **`clip rec [device/alias]`**, **`clip receive [device/alias]`**, **`clip retrieve [device/alias]`**
-Retrieve remote clipboard content from a destination device *(Note: if the target is an Android device, keep FileApex in the foreground)*.
+Retrieve the clipboard from a device. If the device is Android, keep FileApex in the foreground on it.
 
 ### Queue Management
 
 * **`queue`**
-Output a formatted list of all pending transfers currently in the queue.
-* **`queue remove <index>`** / **`queue rem <index>`** or **`queue remove <range>`** / **`queue rem <range>`** (e.g., `2-4`)
-Remove a single transfer by its index or clear a range of items from the queue.
+Output a list of all pending transfers.
+* **`queue remove <index>`** or **`queue rem <index>`**
+Remove one transfer by its index.
+* **`queue remove <range>`** or **`queue rem <range>`** (for example `2-4`)
+Remove a range of transfers.

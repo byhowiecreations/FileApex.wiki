@@ -1,25 +1,45 @@
 # FileApex Features
 
 ### 1. Live Remote File Explorer
-* **Real-Time Directory Navigation:** Browse the complete file tree of any paired phone, Mac, or PC directly from your current device.
-* **Multi-File & Folder Drop:** Drag and drop entire directory structures or multiple files simultaneously into the file drop zone without preliminary zipping.
-* **PIN-Gated Security:** Enable an optional 6-digit PIN requirement for remote file navigation so unauthorized devices on your local network cannot browse your storage.
-* **Resumable Streaming:** Features built-in chunked streaming and a resume protocol designed to handle large file transfers reliably.
+* **Real-time directory navigation:** Browse the file tree of any paired phone, Mac, PC or Linux machine from your current device.
+* **Multi-file and folder sending:** Drag and drop folders and many files at once, with no zipping. Send to several online devices in one go.
+* **PIN-gated access:** An optional PIN keeps other devices from pairing with or browsing your storage.
+* **Resumable streaming:** Chunked streaming and a resume protocol handle large transfers reliably.
+* **Safe writes:** Incoming files are written to a temporary file and renamed only when complete, and existing names are never overwritten.
 
-### 2. Synchronized Bulletin Board
-* **Decentralized Feed:** A shared scratchpad across all your devices to post notes, URLs, documents, and rich media instantly.
-* **Content Filtering & Tags:** Easily filter bulletin items based on content type—Documents, Photos, Snippets, Links, and custom `#tags`.
-* **Smart File Intent Resolution:** Tapping an incoming file on Android checks for installed viewers (`.pdf`, `.csv`, `.docx`, `.json`, `.sql`, etc.) and launches them directly, with automatic fallback to local download storage.
-* **Full Retraction & Purge:** Deleting or recalling a message on one device syncs tombstones across peers and purges the attachment from local storage.
+### 2. Bulletin Board
+* **Shared feed:** A scratchpad across all your devices for notes, links, documents and images.
+* **Filters and tags:** Filter by Documents, Photos, Snippets, Links and custom `#tags`.
+* **Smart file opening:** Tapping an incoming file on Android launches an installed viewer for it, with a fallback to local download storage.
+* **Retraction:** Deleting a message on one device or on all of them syncs across peers and removes the attachment from local storage.
+* **Low battery alert:** An Android device with a low battery posts a notice for your other devices and clears it once charging.
 
-### 3. Cross-Device Clipboard Sync
-* **Instant Text & Link Sharing:** Send clipboard content seamlessly between Android, macOS, and Windows via app actions, Quick Tile buttons, or notification shade buttons.
-* **Background Safeguards:** Intelligent handling and optional accessibility mode or Shizuku integration to ensure reliable clipboard sync around Android's strict background execution policies.
+### 3. Clipboard Sync (opt-in)
+* **Instant text and link sharing:** Between Android, macOS, Windows and Linux, from the app, the Android Quick Settings tile, or the tray menu on desktop.
+* **Background options on Android (non-Play builds):** An optional Accessibility Service or Shizuku lets clipboard sync work around Android's background clipboard limits. Neither is in Google Play builds.
 
-### 4. System Alerts & UI Optimization
-* **Low Battery & Device Status Broadcasting:** Automatically broadcasts low battery warnings (<= 15%) and system status across paired devices so you never miss an alert.
-* **Adaptive Foldable Layouts:** Fully optimized UI supporting split-pane workflows across traditional foldables, modern wide-format foldables, and standard slab phones.
+### 4. Phone Notifications on Your Computer (opt-in)
+* Pick which phone apps share notifications. Messages, email and other notifications are listed separately on the computer.
+* Reply to messages or dismiss notifications on the phone from your computer.
+* Nothing is stored, and verification codes stay on the phone by default.
 
-### 5. Native Desktop Integration & Browser Extension
-* **macOS & Windows Companions:** Native menu bar tray application for macOS (Apple Silicon & Intel support with dark/light theme matching) and a lightweight system tray companion for Windows.
-* **Signed Firefox Extension:** Send active web pages straight from your browser to any paired device instantly using a fully signed XPI extension.
+### 5. Reaching Devices Away From Home (opt-in)
+* **Tailscale:** Reach paired devices across networks through your tailnet.
+* **Iroh:** Reach paired devices over the internet by device key, with no IP address needed.
+* **Friends and Groups:** Invite contacts for file-only sending over Iroh without pairing them into your own device cluster.
+* **Share as a link:** Turn one file into a single-use link that anyone can open in a browser, end-to-end encrypted through a relay that stores nothing.
+* **Google account and Drive relay (opt-in):** Cloud presence, wake signals and an optional Drive relay for Bulletin Board files.
+* **Docker daemon:** An always-on node for a NAS or server. See [Docker setup](Docker-setup).
+
+### 6. Device Tools and Layouts
+* **Device Details:** Battery, charging, processor, storage, memory and network for every paired device. (opt-in)
+* **Locate phone:** Make a paired phone ring from your computer.
+* **Six themes:** Simple, Clean, Flux Glass, Kinetic Sphere, Freestyle and Carousel (Mac only).
+* **Adaptive layouts:** Phones, foldables, tablets and desktop windows each get a suitable navigation.
+* **Languages:** English, Spanish (Latin America) and Simplified Chinese.
+
+### 7. Desktop Integration, CLI and Browser Extension
+* **macOS, Windows and Linux apps:** A menu-bar or system-tray app lists your devices by type, sends your clipboard to one, opens its files, checks batteries when you tap, posts to the Bulletin Board, and has a Drop Box for files.
+* **System sharing:** Finder and Share extension on macOS, Share and Send To on Windows, Direct Share targets on Android.
+* **Command line:** A CLI and terminal dashboard for scripting and headless use. See [CLI Usage](CLI-Usage).
+* **Firefox extension:** Send the active tab to a paired device or your Bulletin Board with the signed extension from the Releases page.

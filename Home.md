@@ -2,7 +2,7 @@
 
 ## Purpose & Architecture
 
-FileApex is a local-first file manager and sharing hub for Android, macOS, Windows, and Linux. Pair your phone, Mac and PC once, then browse their files, send files, share the clipboard, post to a shared Bulletin Board and see your phone's notifications from any of them. Files go straight between your own devices over your network. Anything that touches the internet is opt-in.
+FileApex is a local-first file manager and sharing hub for Android, macOS, Windows, Linux and Docker. Pair your phone, Mac and PC once, then browse their files, send files, share the clipboard, post to a shared Bulletin Board and see your phone's notifications from any of them. Files go straight between your own devices over your network. Anything that touches the internet is opt-in.
 
 Think of it as Pushbullet, LocalSend, and Blip merged into one reliable tool.
 
@@ -11,6 +11,10 @@ Pages in this wiki: [Features](Features), [FAQ](FAQ), [CLI Usage](CLI-Usage), [D
 ---
 
 ## Download
+
+User Manual (updated Dec 2026)
+[FileApex-User-Manual.pdf](https://github.com/user-attachments/files/36599105/FileApex-User-Manual.pdf)
+
 
 | Platform | Get it |
 |---|---|
